@@ -31,7 +31,7 @@ document.querySelectorAll("[data-text]").forEach((el) => {
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- Typed role line ---------- */
-const roles = ["AI-driven Web developer", "AI and ML enthusiast", "Internship seeker"];
+const roles = ["Web developer using AI tools", "AI and ML enthusiast", "Internship seeker"];
 const typed = document.getElementById("typed");
 if (typed) {
   if (reduceMotion) {
