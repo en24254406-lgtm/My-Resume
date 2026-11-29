@@ -4,7 +4,7 @@
    ========================================================== */
 const CONFIG = {
   email: "en24254406@git-india.edu.in",
-  phone: "+91 9890363075",            // <- your number, digits only with country code, e.g. +919876543210
+  phone: "+91 XXXXXXXXXX",            // <- your number, digits only with country code, e.g. +919876543210
   phoneText: "+91 98903 63075",      // <- how the number should look on the page
   linkedin: "https://www.linkedin.com/in/vedika-amol-gurav-836a46358",
   linkedinText: "linkedin.com/in/vedika-amol-gurav-836a46358",
