@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vedika Amol Gurav | CV</title>
+  <meta name="description" content="CV of Vedika Amol Gurav, B.E. Computer Science and Engineering (AI &amp; ML) student seeking an internship." />
+  <meta name="theme-color" content="#0c0618" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="sparkles" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="#top">Vedika</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="btn ghost" id="pdfBtn" type="button">Save as PDF</button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="hello">Hi, I am</p>
+      <h1 class="name">Vedika Amol Gurav</h1>
+      <p class="role"><span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+      <p class="hero-sub">B.E. Computer Science and Engineering (AI &amp; ML), Gharda Institute of Technology, University of Mumbai. Batch of 2028.</p>
+      <div class="hero-actions">
+        <a class="btn solid" href="#projects">See my projects</a>
+        <a class="btn ghost" href="#contact">Contact me</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="block">
+      <h2>About me</h2>
+      <p class="lead">I am a Computer Science (AI &amp; ML) student who likes turning real problems into working web apps. I have built a portfolio site for a local architect and a government-schemes assistant for village post offices. I am looking for an internship where I can learn on real projects and contribute from the first week.</p>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="block">
+      <h2>Education</h2>
+
+      <div class="edu-grid">
+        <article class="card edu-main">
+          <h3>B.E. in Computer Science and Engineering (AI &amp; ML)</h3>
+          <p class="where">Gharda Institute of Technology, University of Mumbai</p>
+          <p class="when">Expected graduation: 2028</p>
+
+          <p class="chart-title">Semester-wise SGPA</p>
+          <div class="bars" role="img" aria-label="SGPA: semester 1 is 7.67, semester 2 is 8.36, semester 3 is 7.00, semester 4 is 8.17">
+            <div class="bar" style="--v:7.67"><span class="fill"></span><b>7.67</b><i>Sem 1</i></div>
+            <div class="bar" style="--v:8.36"><span class="fill"></span><b>8.36</b><i>Sem 2</i></div>
+            <div class="bar" style="--v:7.00"><span class="fill"></span><b>7.00</b><i>Sem 3</i></div>
+            <div class="bar" style="--v:8.17"><span class="fill"></span><b>8.17</b><i>Sem 4</i></div>
+          </div>
+        </article>
+
+        <div class="edu-side">
+          <article class="card">
+            <div class="score">60.67%</div>
+            <h3>12th (HSC)</h3>
+            <p class="where">Dr. Datar Science, Dr. Behere Arts and Shri. Pilukaka Joshi Commerce College, Chiplun</p>
+            <p class="when">Maharashtra State Board</p>
+          </article>
+          <article class="card">
+            <div class="score">87.60%</div>
+            <h3>10th (SSC)</h3>
+            <p class="where">Suresh Damodar Gadre English Medium School, Chiplun</p>
+            <p class="when">Maharashtra State Board</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="block">
+      <h2>Projects</h2>
+
+      <div class="proj-grid">
+        <article class="card project tilt">
+          <h3>Architect Website</h3>
+          <p class="stack">HTML5, CSS3, JavaScript, GitHub Pages</p>
+          <p>Responsive website for a Chiplun-based architect with a filterable project gallery, image zoom, and one-tap Call and WhatsApp buttons.</p>
+          <ul class="points">
+            <li>Role: sole designer and developer</li>
+            <li>Mobile-first layout so clients can reach the architect in one tap</li>
+            <li>Deployed live on GitHub Pages</li>
+          </ul>
+          <div class="links">
+            <a class="btn solid" data-href="archLive" target="_blank" rel="noopener">View live site</a>
+            <a class="btn ghost" data-href="archRepo" target="_blank" rel="noopener">GitHub repo</a>
+          </div>
+        </article>
+
+        <article class="card project tilt">
+          <h3>GramSahayak</h3>
+          <p class="stack">React, Vite, FastAPI, MongoDB Atlas, Gemini API, Render</p>
+          <p>Web app that helps villagers discover government schemes at a post office, with an AI scheme-recommendation feature.</p>
+          <ul class="points">
+            <li>Team project; my part: research and UI concept</li>
+            <li>Full stack: React frontend, FastAPI backend, MongoDB Atlas database</li>
+            <li>AI recommendations powered by the Gemini API, deployed on Render</li>
+          </ul>
+          <div class="links">
+            <a class="btn solid" data-href="gramRepo" target="_blank" rel="noopener">GitHub repo</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="block">
+      <h2>Skills</h2>
+      <div class="skill-grid">
+        <div class="card">
+          <h3>Languages and web</h3>
+          <ul class="chips"><li>Java (basic)</li><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+        </div>
+        <div class="card">
+          <h3>Frameworks and backend</h3>
+          <ul class="chips"><li>React</li><li>Vite</li><li>FastAPI</li><li>MongoDB Atlas</li></ul>
+        </div>
+        <div class="card">
+          <h3>Tools</h3>
+          <ul class="chips"><li>VS Code</li><li>Git and GitHub</li><li>GitHub Pages</li><li>Render</li></ul>
+        </div>
+        <div class="card">
+          <h3>AI tools</h3>
+          <ul class="chips"><li>Claude</li><li>ChatGPT</li><li>Google Gemini</li><li>Gemini API</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="block">
+      <h2>Hackathons and certifications</h2>
+
+      <div class="exp-grid">
+        <article class="card hack">
+          <figure class="photo">
+            <img src="assets/codebits-hackathon.jpg" alt="Vedika at the CODEBITS 4.0 Hackathon" loading="lazy"
+                 onerror="this.parentElement.classList.add('missing'); this.remove();" />
+            <div class="placeholder">Add your photo at<br /><code>assets/codebits-hackathon.jpg</code></div>
+          </figure>
+          <h3>CODEBITS 4.0 Hackathon</h3>
+          <p>Participated in the CODEBITS 4.0 Hackathon.</p>
+        </article>
+
+        <div class="cert-list">
+          <article class="card cert">
+            <button class="cert-open" type="button" aria-label="View FSJ certificate larger">
+              <figure class="photo thumb">
+                <img src="assets/certificates/fsj-certificate.jpg" alt="Full Stack Java Introductory certificate" loading="lazy"
+                     onerror="this.parentElement.classList.add('missing'); this.remove();" />
+                <div class="placeholder">Add your certificate at<br /><code>assets/certificates/fsj-certificate.jpg</code></div>
+              </figure>
+            </button>
+            <h3>Full Stack Java: Introductory (FSJ)</h3>
+            <p class="where">SEED Infotech Ltd., Pune</p>
+          </article>
+          <article class="card cert">
+            <button class="cert-open" type="button" aria-label="View DBMS certificate larger">
+              <figure class="photo thumb">
+                <img src="assets/certificates/dbms-certificate.jpg" alt="Database Management System certificate" loading="lazy"
+                     onerror="this.parentElement.classList.add('missing'); this.remove();" />
+                <div class="placeholder">Add your certificate at<br /><code>assets/certificates/dbms-certificate.jpg</code></div>
+              </figure>
+            </button>
+            <h3>Database Management System (DBMS)</h3>
+            <p class="where">SEED Infotech Ltd., Pune</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="block contact">
+      <h2>Let us work together</h2>
+      <p class="lead">I am open to internships. The quickest way to reach me is email.</p>
+      <ul class="contact-list">
+        <li><span>Email</span><a data-href="email" data-text="email"></a></li>
+        <li><span>Phone</span><a data-href="phone" data-text="phoneText"></a></li>
+        <li><span>LinkedIn</span><a data-href="linkedin" data-text="linkedinText" target="_blank" rel="noopener"></a></li>
+        <li><span>GitHub</span><a data-href="github" data-text="githubText" target="_blank" rel="noopener"></a></li>
+        <li><span>Location</span><b>Chiplun, Maharashtra, India</b></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Vedika Amol Gurav</p>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button type="button" class="lb-close" aria-label="Close">Close</button>
+    <img alt="" />
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
