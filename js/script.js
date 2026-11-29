@@ -9,7 +9,7 @@ const CONFIG = {
   linkedin: "https://www.linkedin.com/in/vedika-amol-gurav-836a46358", // <- your LinkedIn profile URL
   linkedinText: "linkedin.com/in/YOUR-LINKEDIN-ID",
   github: "https://github.com/en24254406-lgtm", 
-          "https://github.com/Vedika-cpu"// <- your GitHub profile URL
+          "https://github.com/Vedika-cpu",// <- your GitHub profile URL
   githubText: "github.com/YOUR-GITHUB-USERNAME",
   archLive: "https://vedika-cpu.github.io/Arch.-Sanjay-Rajendra-Koundarkar",
   archRepo: "https://github.com/vedika-cpu/Arch.-Sanjay-Rajendra-Koundarkar", // <- check this repo link opens
