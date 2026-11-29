@@ -6,11 +6,10 @@ const CONFIG = {
   email: "en24254406@git-india.edu.in",
   phone: "+91 9890363075",            // <- your number, digits only with country code, e.g. +919876543210
   phoneText: "+91 98903 63075",      // <- how the number should look on the page
-  linkedin: "https://www.linkedin.com/in/vedika-amol-gurav-836a46358", // <- your LinkedIn profile URL
-  linkedinText: "linkedin.com/in/YOUR-LINKEDIN-ID",
-  github: "https://github.com/en24254406-lgtm", 
-          "https://github.com/Vedika-cpu",// <- your GitHub profile URL
-  githubText: "github.com/YOUR-GITHUB-USERNAME",
+  linkedin: "https://www.linkedin.com/in/vedika-amol-gurav-836a46358",
+  linkedinText: "linkedin.com/in/vedika-amol-gurav-836a46358",
+  github: "https://github.com/en24254406-lgtm",
+  githubText: "github.com/en24254406-lgtm",
   archLive: "https://vedika-cpu.github.io/Arch.-Sanjay-Rajendra-Koundarkar",
   archRepo: "https://github.com/vedika-cpu/Arch.-Sanjay-Rajendra-Koundarkar", // <- check this repo link opens
   gramRepo: "https://github.com/en24254406-lgtm/GramSahayak",
@@ -26,7 +25,7 @@ document.querySelectorAll("[data-href]").forEach((el) => {
 });
 document.querySelectorAll("[data-text]").forEach((el) => {
   const key = el.dataset.text;
-  el.textContent = key === "email" ? CONFIG.email : CONFIG[key];
+  el.textContent = key === "email" ? CONFIG.email : (CONFIG[key] || "");
 });
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -34,26 +33,32 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 /* ---------- Typed role line ---------- */
 const roles = ["AI-driven Web developer", "AI and ML enthusiast", "Internship seeker"];
 const typed = document.getElementById("typed");
-if (reduceMotion) {
-  typed.textContent = roles.join(", ");
-} else {
-  let r = 0, c = 0, deleting = false;
-  (function tick() {
-    const word = roles[r];
-    typed.textContent = word.slice(0, c);
-    if (!deleting && c === word.length) { deleting = true; return setTimeout(tick, 1400); }
-    if (deleting && c === 0) { deleting = false; r = (r + 1) % roles.length; }
-    c += deleting ? -1 : 1;
-    setTimeout(tick, deleting ? 40 : 85);
-  })();
+if (typed) {
+  if (reduceMotion) {
+    typed.textContent = roles.join(", ");
+  } else {
+    let r = 0, c = 0, deleting = false;
+    (function tick() {
+      const word = roles[r];
+      typed.textContent = word.slice(0, c);
+      if (!deleting && c === word.length) { deleting = true; return setTimeout(tick, 1400); }
+      if (deleting && c === 0) { deleting = false; r = (r + 1) % roles.length; }
+      c += deleting ? -1 : 1;
+      setTimeout(tick, deleting ? 40 : 85);
+    })();
+  }
 }
 
 /* ---------- Animate SGPA bars when scrolled into view ---------- */
 const bars = document.querySelector(".bars");
 if (bars) {
-  new IntersectionObserver((entries, obs) => {
-    if (entries[0].isIntersecting) { bars.classList.add("show"); obs.disconnect(); }
-  }, { threshold: 0.4 }).observe(bars);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries, obs) => {
+      if (entries[0].isIntersecting) { bars.classList.add("show"); obs.disconnect(); }
+    }, { threshold: 0.1 }).observe(bars);
+  } else {
+    bars.classList.add("show");
+  }
 }
 
 /* ---------- Project card tilt (reacts to the mouse) ---------- */
@@ -70,11 +75,12 @@ if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
 }
 
 /* ---------- Save as PDF (uses the browser's print dialog) ---------- */
-document.getElementById("pdfBtn").addEventListener("click", () => window.print());
+const pdfBtn = document.getElementById("pdfBtn");
+if (pdfBtn) pdfBtn.addEventListener("click", () => window.print());
 
 /* ---------- Glitter: twinkling stars + sparkle burst on mouse and touch ---------- */
 const canvas = document.getElementById("sparkles");
-const ctx = canvas.getContext("2d");
+const ctx = canvas?.getContext("2d");
 const COLORS = ["#ffffff", "#4de1ff", "#c04cfd", "#ff5fa2", "#ffb86b"];
 let W, H, stars = [], bursts = [];
 
@@ -137,30 +143,34 @@ function draw() {
   if (!reduceMotion) requestAnimationFrame(draw);
 }
 
-resize();
-addEventListener("resize", resize);
-draw();
+if (canvas && ctx) {
+  resize();
+  addEventListener("resize", resize);
+  draw();
 
-if (!reduceMotion) {
-  let last = 0;
-  addEventListener("mousemove", (e) => {
-    const now = performance.now();
-    if (now - last > 40) { burst(e.clientX, e.clientY, 2); last = now; }
-  });
-  addEventListener("pointerdown", (e) => burst(e.clientX, e.clientY, 18));
+  if (!reduceMotion) {
+    let last = 0;
+    addEventListener("mousemove", (e) => {
+      const now = performance.now();
+      if (now - last > 40) { burst(e.clientX, e.clientY, 2); last = now; }
+    });
+    addEventListener("pointerdown", (e) => burst(e.clientX, e.clientY, 18));
+  }
 }
 
 /* ---------- Certificate lightbox (click a certificate to enlarge) ---------- */
 const lightbox = document.getElementById("lightbox");
-const lbImg = lightbox.querySelector("img");
-document.querySelectorAll(".cert-open").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const img = btn.querySelector("img");
-    if (!img) return; // certificate image not added yet
-    lbImg.src = img.src;
-    lbImg.alt = img.alt;
-    lightbox.hidden = false;
+if (lightbox) {
+  const lbImg = lightbox.querySelector("img");
+  document.querySelectorAll(".cert-open").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const img = btn.querySelector("img");
+      if (!img || !lbImg) return; // certificate image not added yet
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lightbox.hidden = false;
+    });
   });
-});
-lightbox.addEventListener("click", () => (lightbox.hidden = true));
-addEventListener("keydown", (e) => { if (e.key === "Escape") lightbox.hidden = true; });
+  lightbox.addEventListener("click", () => (lightbox.hidden = true));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") lightbox.hidden = true; });
+}
