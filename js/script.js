@@ -4,11 +4,12 @@
    ========================================================== */
 const CONFIG = {
   email: "en24254406@git-india.edu.in",
-  phone: "+91XXXXXXXXXX",            // <- your number, digits only with country code, e.g. +919876543210
-  phoneText: "+91 XXXXX XXXXX",      // <- how the number should look on the page
-  linkedin: "https://www.linkedin.com/in/YOUR-LINKEDIN-ID", // <- your LinkedIn profile URL
+  phone: "+91 9890363075",            // <- your number, digits only with country code, e.g. +919876543210
+  phoneText: "+91 98903 63075",      // <- how the number should look on the page
+  linkedin: "https://www.linkedin.com/in/vedika-amol-gurav-836a46358", // <- your LinkedIn profile URL
   linkedinText: "linkedin.com/in/YOUR-LINKEDIN-ID",
-  github: "https://github.com/YOUR-GITHUB-USERNAME",        // <- your GitHub profile URL
+  github: "https://github.com/en24254406-lgtm", 
+          "https://github.com/Vedika-cpu"// <- your GitHub profile URL
   githubText: "github.com/YOUR-GITHUB-USERNAME",
   archLive: "https://vedika-cpu.github.io/Arch.-Sanjay-Rajendra-Koundarkar",
   archRepo: "https://github.com/vedika-cpu/Arch.-Sanjay-Rajendra-Koundarkar", // <- check this repo link opens
